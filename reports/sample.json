@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "build": "a5aa03ea36fa",
+  "run": "40cab859-0087-4e32-bca3-13be4983987e",
+  "finished": "2026-12-19T18:15:03.532Z",
+  "checks": [
+    {
+      "id": "AP01",
+      "expected": "Six public manifests resolve to matching front agents and permit cross-origin reads.",
+      "fix": "Rebuild the published bundles and check public CORS.",
+      "result": "pass",
+      "observed": "6/6 manifests, graph references, links and CORS headers verified.",
+      "duration": 1535
+    },
+    {
+      "id": "AP02",
+      "expected": "No Cedar traffic when excluded. Cancel sends zero reservations.",
+      "fix": "Check consent filtering and review handling.",
+      "result": "pass",
+      "observed": "0 Cedar requests · 0 writes after cancellation.",
+      "duration": 1683
+    },
+    {
+      "id": "AP03",
+      "expected": "Live capacity change adds Cedar. Malformed Cedar quantity is excluded.",
+      "fix": "Check owner output types, bridge and planner.",
+      "result": "pass",
+      "observed": "18:17 → 18:25. Invalid string quantity excluded, 20 meals unplaced.",
+      "duration": 2122
+    },
+    {
+      "id": "AP04",
+      "expected": "A stale review is rejected. Earlier holds can be released.",
+      "fix": "Check revision matching and compensation.",
+      "result": "pass",
+      "observed": "River refused stale revision. Kitchen and Haven released. New route ends at 18:25.",
+      "duration": 1826
+    },
+    {
+      "id": "AP05",
+      "expected": "Lose River reply, reload, reconcile and replay with a single debit.",
+      "fix": "Verify journal recovery and request IDs.",
+      "result": "pass",
+      "observed": "5 receipts verified. River debited 10 once. Same ID returned, changed payload rejected.",
+      "duration": 3373
+    }
+  ]
+}
